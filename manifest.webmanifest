@@ -1,0 +1,11 @@
+{
+  "name": "مواقيت الفاروق",
+  "short_name": "الفاروق",
+  "description": "رفيقك اليومي إلى الطاعة",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#102c23",
+  "theme_color": "#102c23"
+}

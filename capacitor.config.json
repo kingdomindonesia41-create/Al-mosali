@@ -1,0 +1,10 @@
+{
+  "appId": "com.alfarouq.mawaqit",
+  "appName": "مواقيت الفاروق",
+  "webDir": "dist",
+  "bundledWebRuntime": false,
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_icon_config_sample", "iconColor": "#C9A85B" },
+    "StatusBar": { "backgroundColor": "#102C23", "style": "DARK" }
+  }
+}
