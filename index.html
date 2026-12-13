@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b5d4b">
+<title>مواقيت الفاروق — رفيق المسلم</title>
+<style>
+:root{--g:#0b5d4b;--d:#123b33;--gold:#d8bd78;--bg:#f5f2e9;--card:#fff;--ink:#18201d;--muted:#6c746f;--line:#e4dfd2;--soft:#eef3ef}
+[data-theme=dark]{--g:#1b7a63;--d:#0d1f1a;--gold:#e5c77f;--bg:#0e1512;--card:#17201c;--ink:#eef3ef;--muted:#a9b4ae;--line:#2a3630;--soft:#1d2a24}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Tahoma,"Segoe UI",serif;background:var(--bg);color:var(--ink);line-height:1.7;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 90% 10%,rgba(216,189,120,.10),transparent 40%),radial-gradient(circle at 10% 80%,rgba(11,93,75,.07),transparent 42%);pointer-events:none;z-index:-1}
+header{background:linear-gradient(135deg,var(--g),var(--d) 70%);color:#fff;padding:26px 18px 22px;border-radius:0 0 30px 30px;position:relative;overflow:hidden;animation:fade .6s ease}
+header:before{content:"";position:absolute;width:260px;height:260px;border:1px solid rgba(216,189,120,.28);border-radius:50%;left:-90px;top:-130px}
+header:after{content:"";position:absolute;inset:14px;border:1px solid rgba(216,189,120,.35);border-radius:22px;pointer-events:none}
+header h1{font-size:1.2rem;color:var(--gold);letter-spacing:1px}
+header .salam{font-size:.85rem;color:#d6e3dd;margin-top:12px}
+header .city{font-size:1.75rem;font-weight:700;margin-top:4px}
+header .hijri{color:var(--gold);font-size:.9rem}
+.nextbar{margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(216,189,120,.35);border-radius:15px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center;backdrop-filter:blur(6px)}
+.nextbar span{font-size:.8rem;color:#d6e3dd}
+.nextbar strong{font-size:1.15rem}
+.countdown{font-variant-numeric:tabular-nums;color:var(--gold);font-size:.95rem}
+main{max-width:980px;margin:auto;padding:16px 12px 92px}
+section{display:none;animation:fade .35s ease}
+section.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(216,189,120,.35)}50%{box-shadow:0 0 0 10px rgba(216,189,120,0)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:0 8px 26px rgba(12,40,32,.05);transition:.2s}
+.card:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(12,40,32,.08)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.prayer{display:flex;justify-content:space-between;align-items:center;padding:11px 13px;border:1px solid var(--line);border-radius:13px;background:var(--card);transition:.2s}
+.prayer:hover{border-color:var(--gold)}
+.prayer b{font-size:.95rem}
+.prayer small{display:block;color:var(--muted);font-size:.7rem}
+.prayer .time{color:var(--g);font-weight:700;font-size:1rem}
+[data-theme=dark] .prayer .time{color:var(--gold)}
+.btn{border:0;border-radius:11px;padding:9px 13px;background:var(--g);color:#fff;font-family:inherit;font-size:.85rem;cursor:pointer;transition:.2s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.btn.ghost{background:transparent;color:var(--g);border:1px solid var(--g)}
+[data-theme=dark] .btn.ghost{color:var(--gold);border-color:var(--gold)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),#f0d99a);color:#2b2410}
+.btn.small{padding:5px 9px;font-size:.72rem}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+h2{font-size:1.02rem;margin:16px 0 9px;color:var(--g);display:flex;justify-content:space-between;align-items:center}
+[data-theme=dark] h2{color:var(--gold)}
+.muted{color:var(--muted);font-size:.84rem}
+.pill{display:inline-block;background:rgba(216,189,120,.18);color:var(--g);border:1px solid rgba(216,189,120,.5);border-radius:999px;padding:2px 9px;font-size:.72rem}
+[data-theme=dark] .pill{color:var(--gold)}
+.bar{height:8px;background:var(--line);border-radius:20px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),#f0d99a);width:0;transition:width .6s}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px;z-index:20;box-shadow:0 -6px 20px rgba(0,0,0,.04)}
+nav button{background:none;border:0;color:var(--muted);font-family:inherit;font-size:.7rem;cursor:pointer;padding:5px 7px;display:flex;flex-direction:column;align-items:center;gap:2px;transition:.2s}
+nav button.active{color:var(--g);font-weight:700}
+[data-theme=dark] nav button.active{color:var(--gold)}
+nav svg{width:19px;height:19px;fill:currentColor}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.quick button{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:13px 6px;font-family:inherit;color:var(--ink);cursor:pointer;transition:.2s;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.75rem}
+.quick button:hover{border-color:var(--gold);transform:translateY(-2px)}
+.quick svg{width:24px;height:24px;fill:var(--g)}
+[data-theme=dark] .quick svg{fill:var(--gold)}
+.ayah{font-size:1.12rem;text-align:center;line-height:2.15;padding:10px 2px;border-bottom:1px dashed var(--line)}
+.ayah b{color:var(--gold);font-size:.72rem;margin-right:5px}
+.surah{display:flex;justify-content:space-between;align-items:center;padding:9px 3px;border-bottom:1px solid var(--line);cursor:pointer;transition:.2s}
+.surah:hover{background:var(--soft)}
+.num{width:28px;height:28px;border-radius:50%;background:var(--g);color:#fff;display:grid;place-items:center;font-size:.72rem}
+input,select{width:100%;padding:10px 13px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-family:inherit;margin-bottom:8px}
+.days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.days div{aspect-ratio:1;border-radius:7px;background:var(--line);display:grid;place-items:center;font-size:.7rem;color:var(--muted)}
+.days div.on{background:var(--g);color:#fff}
+#qibla{width:190px;height:190px;border:2px solid var(--gold);border-radius:50%;margin:14px auto;display:grid;place-items:center;position:relative;animation:pulse 3s infinite}
+#qibla:before{content:"ش";position:absolute;top:7px;font-size:.7rem;color:var(--muted)}
+#arrow{font-size:56px;color:var(--g);transition:transform .5s}
+[data-theme=dark] #arrow{color:var(--gold)}
+#tasbeeh{font-size:3.5rem;text-align:center;color:var(--g);font-variant-numeric:tabular-nums}
+[data-theme=dark] #tasbeeh{color:var(--gold)}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.names span{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:right;font-size:.85rem;transition:.2s}.names span:hover{border-color:var(--gold);transform:translateY(-1px)}.names span small{display:block;color:var(--muted);font-size:.68rem;margin-top:4px;line-height:1.5}
+footer{text-align:center;color:var(--muted);font-size:.72rem;margin-top:18px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.quick{grid-template-columns:repeat(3,1fr)}}
+body{color-scheme:light}body[data-theme=dark]{color-scheme:dark}
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<header>
+  <h1>مواقيت الفاروق</h1>
+  <div class="salam">السلام عليكم ورحمة الله</div>
+  <div class="city" id="city">جارٍ تحديد الموقع</div>
+  <div class="hijri" id="hijri"></div>
+  <div class="nextbar"><span>الصلاة القادمة</span><strong id="next">—</strong><span class="countdown" id="countdown"></span></div>
+</header>
+<main>
+<section id="home" class="active">
+  <div class="quick">
+    <button onclick="go('quran')"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>المصحف</button>
+    <button onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M12 2l4 8 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z"/></svg>القبلة</button>
+    <button onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm1 15h-2v-2h2zm0-4h-2V7h2z"/></svg>المسبحة</button>
+    <button onclick="go('adhkar')"><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6z"/></svg>الأذكار</button>
+    <button onclick="go('challenges')"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v10H4z"/></svg>التحديات</button>
+    <button onclick="go('tools')"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>الزكاة</button>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,var(--soft),var(--card))">
+    <div class="row" style="justify-content:space-between"><b>عهد الصلاة</b><span class="pill" id="points">0 نقطة</span></div>
+    <p class="muted" style="margin-top:7px">اللهم إني أعاهدك أن أحافظ على الصلوات الخمس في أوقاتها، وأن تكون أولى أولوياتي.</p>
+    <button class="btn gold" id="pledge" style="width:100%;margin-top:9px">جدد العهد اليوم</button>
+  </div>
+
+  <div class="card" style="background:linear-gradient(135deg,rgba(216,189,120,.22),var(--card));border-color:rgba(216,189,120,.65)">
+    <div class="row" style="justify-content:space-between"><b>رمضان</b><span class="pill" id="ramadanLabel">جارٍ الحساب</span></div>
+    <div id="ramadanCountdown" style="font-size:1.7rem;font-weight:700;color:var(--g);margin:8px 0">—</div>
+    <p class="muted" id="ramadanHint">استعد للشهر الفضيل بالصيام والقرآن والدعاء.</p>
+    <div class="bar"><i id="ramadanBar"></i></div>
+  </div>
+  <h2>المناسبات الإسلامية</h2>
+  <div class="grid" id="eventsGrid"></div>
+
+  <h2>أوقات الصلاة اليوم <span class="pill" id="method">حسب موقعك</span></h2>
+  <div class="grid" id="prayers"></div>
+
+  <h2>آية اليوم</h2>
+  <div class="card"><p class="ayah" id="dailyAyah">جارٍ تحميل آية اليوم...</p><p class="muted" id="dailyAyahRef"></p></div>
+
+  <h2>حديث اليوم</h2>
+  <div class="card"><p id="dailyHadith"></p><p class="muted" id="dailyHadithRef"></p></div>
+  <h2>وردك اليومي</h2>
+  <div class="card" id="deeds"></div>
+
+  <h2>رفيق الذكر اليومي</h2>
+  <div class="card" style="background:linear-gradient(135deg,rgba(11,93,75,.08),var(--card));border-color:rgba(216,189,120,.55)">
+    <div class="row" style="justify-content:space-between"><b id="dhikrTitle">—</b><span class="pill" id="dhikrCount">0 / 33</span></div>
+    <p id="dhikrText" style="font-size:1.05rem;margin:8px 0"></p>
+    <div class="bar"><i id="dhikrBar"></i></div>
+    <div class="row" style="margin-top:10px">
+      <button class="btn gold" id="dhikrBtn" style="flex:1">سبحت</button>
+      <button class="btn ghost" id="dhikrReset">تصفير</button>
+    </div>
+    <p class="muted" id="dhikrHint">أكمل وردك اليومي لتكسب نقاطًا إضافية.</p>
+  </div>
+
+  <div class="card">
+    <b>تذكير الذكر اليومي</b>
+    <p class="muted">اختر وقتًا ليصلك تذكير بالذكر أثناء فتح التطبيق.</p>
+    <input type="time" id="reminderTime">
+    <div class="row">
+      <button class="btn ghost small" id="enableNotify">تفعيل الإشعارات</button>
+      <button class="btn ghost small" id="testNotify">تجربة الإشعار</button>
+    </div>
+    <p class="muted" id="notifyStatus" style="margin-top:6px"></p>
+  </div>
+
+
+
+  <div class="card"><div class="row" style="justify-content:space-between"><b>الأذان</b><button class="btn ghost small" id="adhan">تشغيل الأذان</button></div><p class="muted">تسجيل أذان حقيقي مرخّص CC0 من ويكيميديا كومنز.</p></div>
+</section>
+
+<section id="quran">
+  <h2>المصحف الكريم</h2>
+  <div class="card" id="khatmaCard" style="border-color:rgba(216,189,120,.55);background:linear-gradient(135deg,rgba(216,189,120,.14),var(--card))">
+    <div class="row" style="justify-content:space-between"><b>ختمة القرآن الكريم</b><span class="pill" id="khatmaPct">0%</span></div>
+    <div id="khatmaSetup">
+      <p class="muted">اختر مدة الختمة، وسيحسب التطبيق وردك اليومي تلقائيًا.</p>
+      <select id="khatmaPlan">
+        <option value="30">ختمة في 30 يومًا</option>
+        <option value="60">ختمة في 60 يومًا</option>
+        <option value="90">ختمة في 90 يومًا</option>
+        <option value="180">ختمة في 180 يومًا</option>
+      </select>
+      <button class="btn gold" onclick="startKhatma()" style="width:100%">ابدأ الختمة</button>
+    </div>
+    <div id="khatmaProgress" style="display:none">
+      <p class="muted" id="khatmaInfo"></p>
+      <div class="bar"><i id="khatmaBar"></i></div>
+      <p id="khatmaToday" style="font-size:.9rem;color:var(--g);font-weight:700"></p>
+      <div class="row" style="margin-top:8px">
+        <input id="khatmaPages" type="number" min="1" placeholder="عدد الصفحات" style="flex:1;margin:0">
+        <button class="btn" onclick="addKhatmaPages()">تسجيل الورد</button>
+      </div>
+      <button class="btn ghost small" onclick="resetKhatma()" style="margin-top:8px">إنهاء الختمة والبدء من جديد</button>
+    </div>
+  </div>
+  <div class="card"><b>المصحف دون إنترنت</b><p class="muted" id="offlineStatus">حمّل السور مرة واحدة لقراءتها لاحقًا دون اتصال.</p><button class="btn ghost small" onclick="downloadQuran()">تحميل المصحف كاملًا</button></div>
+  <input id="search" placeholder="ابحث عن سورة">
+  <div class="card" id="surahs"></div>
+  <div id="reader" style="display:none">
+    <button class="btn ghost small" onclick="closeReader()">رجوع إلى السور</button>
+    <h2 id="title"></h2>
+    <div class="card">
+      <b>تلاوة السورة</b>
+      <select id="reciter">
+        <option value="ar.alafasy">مشاري العفاسي</option>
+        <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد</option>
+        <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+        <option value="ar.saadalghamdi">سعد الغامدي</option>
+        <option value="ar.minshawi">محمد صديق المنشاوي</option>
+      </select>
+      <div class="row">
+        <button class="btn" onclick="playSurah()">تشغيل</button>
+        <button class="btn ghost" onclick="pauseAudio()">إيقاف مؤقت</button>
+        <button class="btn ghost" onclick="stopAudio()">إيقاف</button><button class="btn ghost" onclick="downloadSurahAudio()">تحميل التلاوة</button>
+      </div>
+      <p class="muted" id="audioStatus">اختر القارئ ثم اضغط تشغيل.</p>
+    </div>
+    <div class="card" id="verses"></div>
+  </div>
+</section>
+
+<section id="hadith">
+  <h2>مكتبة الأحاديث النبوية</h2>
+  <p class="muted">أحاديث صحيحة من كتب السنة، مقسمة حسب الكتاب. اختر كتابًا لعرض الأحاديث.</p>
+  <div class="grid" id="hadithBooks"></div>
+  <div id="hadithReader" style="display:none">
+    <button class="btn ghost small" onclick="closeHadith()">رجوع إلى الكتب</button>
+    <h2 id="hadithTitle"></h2>
+    <div id="hadithList"></div>
+    <button class="btn gold" id="moreHadith" onclick="loadHadithRange()" style="width:100%;margin-top:10px">تحميل المزيد</button><button class="btn ghost small" onclick="downloadHadithBook()" style="width:100%;margin-top:6px">تحميل الكتاب كاملًا للعمل دون إنترنت</button><p class="muted" id="hadithOfflineStatus" style="margin-top:6px"></p>
+  </div>
+</section>
+
+<section id="adhkar">
+  <h2>الأذكار والأدعية</h2>
+  <div class="card" id="adhkarList"></div>
+  <h2>مكتبة الأدعية</h2>
+  <div class="card" id="duasList"></div>
+</section>
+
+<section id="challenges">
+  <div class="card"><span class="pill">تحدي اليوم</span><p id="daily" style="margin-top:8px;font-size:1.05rem"></p></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><b>سلسلة الالتزام</b><strong id="streak" style="color:var(--g)">0 يوم</strong></div><div class="bar"><i id="streakBar"></i></div></div>
+  <h2>تحدي الثلاثين يومًا</h2><div class="days" id="days"></div>
+  <h2>الأوسمة</h2><div class="row" id="badges"></div>
+  <div class="card"><b>إحصاء الشهر</b><p class="muted" id="monthStats"></p><div class="bar"><i id="monthBar"></i></div></div>
+</section>
+
+<section id="tools">
+  <h2>أدوات المسلم</h2>
+  <div class="card"><b>اتجاه القبلة بدقة</b><div id="qibla"><div id="arrow">↑</div></div>
+<p class="muted" id="qiblaText" style="text-align:center">حدد موقعك أولًا.</p>
+<div class="row" style="justify-content:center"><button class="btn ghost small" onclick="enableCompass()">تفعيل البوصلة</button><button class="btn ghost small" onclick="stopCompass()">إيقاف البوصلة</button></div>
+<p class="muted" id="compassStatus" style="text-align:center;margin-top:6px">يمكن استخدام البوصلة على الهاتف بعد السماح بالوصول إلى حساس الحركة.</p></div>
+<div class="card"><b>إعدادات دقة المواقيت</b><p class="muted">اختر طريقة الحساب المناسبة لبلدك.</p>
+<select id="methodSel">
+<option value="3">رابطة العالم الإسلامي</option><option value="4">أم القرى — مكة المكرمة</option><option value="5">الهيئة المصرية العامة للمساحة</option><option value="1">جامعة العلوم الإسلامية — كراتشي</option><option value="2">الجمعية الإسلامية لأمريكا الشمالية</option><option value="8">دبي</option><option value="10">قطر</option><option value="9">الكويت</option><option value="13">تركيا</option><option value="7">طهران</option><option value="16">سنغافورة</option></select>
+<select id="schoolSel"><option value="0">المذهب الشافعي — المعتاد</option><option value="1">المذهب الحنفي</option></select>
+<select id="formatSel"><option value="24">نظام 24 ساعة</option><option value="12">نظام 12 ساعة</option></select>
+<button class="btn gold" onclick="savePrayerSettings()" style="width:100%">حفظ الإعدادات وإعادة الحساب</button>
+<p class="muted" id="methodStatus" style="margin-top:6px"></p></div>
+<div class="card"><b>البحث عن مدينة</b><p class="muted">إذا لم يعمل GPS، اكتب اسم المدينة.</p><div class="row"><input id="cityQuery" placeholder="مثال: الرياض" style="flex:1;margin:0"><button class="btn" onclick="searchCity()">بحث</button></div><p class="muted" id="cityStatus" style="margin-top:6px"></p></div>
+  <div class="card"><b>المسبحة الإلكترونية</b><div id="tasbeeh">0</div><div class="row" style="justify-content:center"><button class="btn" onclick="tasbeeh()">سبّح</button><button class="btn ghost" onclick="resetTasbeeh()">تصفير</button></div></div>
+  <div class="card"><b>مكتبة الصوتيات</b><p class="muted">استمع إلى الأذان أو تلاوة القرآن الكريم.</p>
+    <div class="row"><button class="btn" onclick="playAdhan()">تشغيل الأذان</button><button class="btn ghost" onclick="stopAudio()">إيقاف الصوت</button></div>
+    <p class="muted" id="audioLibStatus" style="margin-top:6px">اختر سورة من المصحف للاستماع إلى تلاوتها.</p>
+  </div>
+  <div class="card"><b>حاسبة الزكاة الشاملة</b><p class="muted">أدخل قيمة ما تملكه بعد خصم الديون.</p><input id="zCash" type="number" placeholder="النقد والحسابات"><input id="zGold" type="number" placeholder="قيمة الذهب"><input id="zSilver" type="number" placeholder="قيمة الفضة"><input id="zBusiness" type="number" placeholder="عروض التجارة"><input id="zDebts" type="number" placeholder="الديون المستحقة"><button class="btn gold" onclick="zakatFull()" style="width:100%">احسب الزكاة</button><p id="zakatResult" style="margin-top:8px;font-weight:700;color:var(--g)"></p></div>
+  <div class="card"><b>أسماء الله الحسنى ومعانيها</b><input id="namesSearch" placeholder="ابحث عن اسم أو معنى" oninput="renderNames(this.value)"><div class="names" id="names"></div></div>
+  <div class="card"><b>الصيام</b><p class="muted">الاثنين والخميس، الأيام البيض، ست من شوال، يوم عرفة، ويوم عاشوراء.</p></div>
+  <div class="card"><b>الإمساك والإفطار</b><p class="muted" id="fastingTimes">حدد موقعك لعرض مواقيت الصيام.</p></div>
+  <div class="card"><b>أقرب مسجد</b><p class="muted">افتح الخريطة للبحث عن المساجد القريبة من موقعك.</p><button class="btn ghost small" onclick="findMosque()">ابحث عن مسجد قريب</button></div>
+  <div class="card"><b>أوقات الدعاء</b><p class="muted">الثلث الأخير من الليل، بين الأذان والإقامة، عند السجود، ويوم الجمعة، وليلة القدر.</p></div>
+  <div class="card">
+  <b>التقويم الهجري</b>
+  <div class="row" style="justify-content:space-between;margin-top:8px">
+    <button class="btn ghost small" onclick="changeHijriMonth(-1)">السابق</button>
+    <strong id="hijriMonthTitle" style="color:var(--g)"></strong>
+    <button class="btn ghost small" onclick="changeHijriMonth(1)">التالي</button>
+  </div>
+  <div class="days" id="hijriGrid" style="grid-template-columns:repeat(7,1fr);margin-top:10px"></div>
+  <h2>مناسبات الشهر</h2>
+  <div id="hijriEvents"></div>
+  <p class="muted" style="margin-top:8px">التواريخ الهجرية تقديرية وقد تختلف حسب رؤية الهلال في بلدك.</p>
+</div>
+<div class="card"><b>النسخ الاحتياطي</b><p class="muted">احفظ بياناتك أو استعدها على جهاز آخر.</p><div class="row"><button class="btn ghost small" onclick="exportBackup()">تصدير البيانات</button><label class="btn ghost small" style="cursor:pointer">استيراد البيانات<input type="file" id="importFile" accept="application/json" onchange="importBackup(event)" style="display:none"></label></div><p class="muted" id="backupStatus"></p></div>
+<div class="card"><div class="row" style="justify-content:space-between"><label for="theme">مظهر التطبيق</label><select id="theme" style="width:auto;margin:0"><option value="auto">تلقائي حسب الجهاز</option><option value="light">نهاري</option><option value="dark">ليلي</option></select></div>
+<div class="row" style="justify-content:space-between;margin-top:8px"><label for="accent">لون التطبيق</label><select id="accent" style="width:auto;margin:0"><option value="green">أخضر زمردي</option><option value="gold">ذهبي فاخر</option><option value="blue">أزرق ليلي</option><option value="purple">بنفسجي ملكي</option><option value="brown">بني دافئ</option><option value="teal">فيروزي</option><option value="rose">وردي هادئ</option></select></div><div class="row" style="justify-content:space-between;margin-top:8px"><span>الموقع</span><button class="btn ghost small" id="loc">تحديث</button></div></div>
+</section>
+<section id="more">
+  <h2>المزيد من أدوات المسلم</h2>
+  <div class="card"><b>محول التاريخ الميلادي إلى الهجري</b><p class="muted">اختر التاريخ الميلادي لعرض ما يقابله هجريًا.</p><input type="date" id="convDate"><button class="btn gold" onclick="convertDate()" style="width:100%">تحويل التاريخ</button><p id="convResult" style="margin-top:8px;font-weight:700;color:var(--g)"></p></div>
+  <div class="card"><b>حاسبة العمر</b><p class="muted">اعرف عمرك بالميلادي والهجري.</p><input type="date" id="birthDate"><button class="btn" onclick="calcAge()" style="width:100%">احسب عمري</button><p id="ageResult" style="margin-top:8px;font-weight:700;color:var(--g)"></p></div>
+  <div class="card"><b>مسابقة إسلامية يومية</b><div id="quiz"></div><p id="quizResult" style="margin-top:8px;font-weight:700;color:var(--g)"></p></div>
+  <div class="card"><b>الرقية الشرعية</b><p class="muted">آيات وأدعية للشفاء والحفظ.</p><div id="ruqyah"></div></div>
+  <div class="card"><b>أدعية الأنبياء</b><div id="prophetDuas"></div></div>
+  <div class="card"><b>من الأربعين النووية</b><div id="nawawi"></div></div>
+  <div class="card"><b>فوائد إيمانية</b><div id="benefits"></div></div>
+</section>
+
+<footer>مواقيت الفاروق — رفيق المسلم في يومه</footer>
+</main>
+<nav>
+  <button class="active" data-tab="home"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v10h-5v-6H11v6H6V11H3z"/></svg>الرئيسية</button>
+  <button data-tab="quran"><svg viewBox="0 0 24 24"><path d="M4 4h7v16H4zM13 4h7v16h-7z"/></svg>القرآن</button><button data-tab="hadith"><svg viewBox="0 0 24 24"><path d="M4 3h16v18H4zM7 7h10v2H7zm0 4h10v2H7zm0 4h7v2H7z"/></svg>الحديث</button>
+  <button data-tab="adhkar"><svg viewBox="0 0 24 24"><path d="M6 2h12v20H6z"/></svg>الأذكار</button>
+  <button data-tab="tools"><svg viewBox="0 0 24 24"><path d="M12 2l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></svg>الأدوات</button>
+  <button data-tab="challenges"><svg viewBox="0 0 24 24"><path d="M4 4h16v4H4zm0 6h16v10H4z"/></svg>التحديات</button>
+<button data-tab="more"><svg viewBox="0 0 24 24"><path d="M4 4h7v7H4zm9 0h7v7h-7zM4 13h7v7H4zm9 0h7v7h-7z"/></svg>المزيد</button></nav>
+<script>
+const surahs=[[1,"الفاتحة",7],[2,"البقرة",286],[3,"آل عمران",200],[4,"النساء",176],[5,"المائدة",120],[6,"الأنعام",165],[7,"الأعراف",206],[8,"الأنفال",75],[9,"التوبة",129],[10,"يونس",109],[11,"هود",123],[12,"يوسف",111],[13,"الرعد",43],[14,"إبراهيم",52],[15,"الحجر",99],[16,"النحل",128],[17,"الإسراء",111],[18,"الكهف",110],[19,"مريم",98],[20,"طه",135],[21,"الأنبياء",112],[22,"الحج",78],[23,"المؤمنون",118],[24,"النور",64],[25,"الفرقان",77],[26,"الشعراء",227],[27,"النمل",93],[28,"القصص",88],[29,"العنكبوت",69],[30,"الروم",60],[31,"لقمان",34],[32,"السجدة",30],[33,"الأحزاب",73],[34,"سبأ",54],[35,"فاطر",45],[36,"يس",83],[37,"الصافات",182],[38,"ص",88],[39,"الزمر",75],[40,"غافر",85],[41,"فصلت",54],[42,"الشورى",53],[43,"الزخرف",89],[44,"الدخان",59],[45,"الجاثية",37],[46,"الأحقاف",35],[47,"محمد",38],[48,"الفتح",29],[49,"الحجرات",18],[50,"ق",45],[51,"الذاريات",60],[52,"الطور",49],[53,"النجم",62],[54,"القمر",55],[55,"الرحمن",78],[56,"الواقعة",96],[57,"الحديد",29],[58,"المجادلة",22],[59,"الحشر",24],[60,"الممتحنة",13],[61,"الصف",14],[62,"الجمعة",11],[63,"المنافقون",11],[64,"التغابن",18],[65,"الطلاق",12],[66,"التحريم",12],[67,"الملك",30],[68,"القلم",52],[69,"الحاقة",52],[70,"المعارج",44],[71,"نوح",28],[72,"الجن",28],[73,"المزمل",20],[74,"المدثر",56],[75,"القيامة",40],[76,"الإنسان",31],[77,"المرسلات",50],[78,"النبأ",40],[79,"النازعات",46],[80,"عبس",42],[81,"التكوير",29],[82,"الانفطار",19],[83,"المطففين",36],[84,"الانشقاق",25],[85,"البروج",22],[86,"الطارق",17],[87,"الأعلى",19],[88,"الغاشية",26],[89,"الفجر",30],[90,"البلد",20],[91,"الشمس",15],[92,"الليل",21],[93,"الضحى",11],[94,"الشرح",8],[95,"التين",8],[96,"العلق",19],[97,"القدر",5],[98,"البينة",8],[99,"الزلزلة",8],[100,"العاديات",11],[101,"القارعة",11],[102,"التكاثر",8],[103,"العصر",3],[104,"الهمزة",9],[105,"الفيل",5],[106,"قريش",4],[107,"الماعون",7],[108,"الكوثر",3],[109,"الكافرون",6],[110,"النصر",3],[111,"المسد",5],[112,"الإخلاص",4],[113,"الفلق",5],[114,"الناس",6]];
+const adhkar=[["ذكر الصباح","أصبحنا وأصبح الملك لله، والحمد لله، لا إله إلا الله وحده لا شريك له."],["ذكر المساء","أمسينا وأمسى الملك لله، والحمد لله."],["دعاء الهم","اللهم إني عبدك، ابن عبدك، ابن أمتك، ناصيتي بيدك."],["الاستغفار","أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه."],["الصلاة على النبي","اللهم صل وسلم على نبينا محمد وعلى آله وصحبه أجمعين."],["دعاء السفر","سبحان الذي سخر لنا هذا وما كنا له مقرنين."],["دعاء النوم","باسمك اللهم أموت وأحيا."],["دعاء الاستخارة","اللهم إني أستخيرك بعلمك، وأستقدرك بقدرتك."]];
+const duas=[["دعاء الفرج","لا إله إلا أنت سبحانك إني كنت من الظالمين."],["دعاء القلق","اللهم إني أعوذ بك من الهم والحزن، والعجز والكسل."],["دعاء الرزق","اللهم اكفني بحلالك عن حرامك، وأغنني بفضلك عمن سواك."],["دعاء الشفاء","اللهم رب الناس، أذهب البأس، اشف أنت الشافي."],["دعاء التوفيق","اللهم لا سهل إلا ما جعلته سهلًا."]];
+const hadiths=[["إنما الأعمال بالنيات، وإنما لكل امرئ ما نوى.","متفق عليه"],["المسلم من سلم المسلمون من لسانه ويده.","متفق عليه"],["من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت.","متفق عليه"],["الطهور شطر الإيمان.","رواه مسلم"],["الدين النصيحة.","رواه مسلم"],["من سلك طريقًا يلتمس فيه علمًا سهل الله له طريقًا إلى الجنة.","رواه مسلم"],["خيركم من تعلم القرآن وعلمه.","رواه البخاري"],["اتق الله حيثما كنت، وأتبع السيئة الحسنة تمحها.","رواه الترمذي"]];
+const challenges=["صلِّ الصلوات الخمس في وقتها اليوم.","أضف سنة مؤكدة مع صلاة واحدة.","اقرأ صفحة من القرآن بعد الفجر.","تصدق قبل المغرب.","استغفر الله مئة مرة.","صلِّ ركعتين قبل النوم.","ادعُ لوالديك اليوم."];
+const namesData=[["الله", "الاسم الأعظم الدال على الإله الحق"], ["الرحمن", "ذو الرحمة الواسعة"], ["الرحيم", "كثير الرحمة بالمؤمنين"], ["الملك", "المالك المتصرف في ملكه"], ["القدوس", "المنزه عن كل نقص"], ["السلام", "السالم من كل عيب ومانح السلام"], ["المؤمن", "المصدق رسله والمؤمّن عباده"], ["المهيمن", "الرقيب الحفيظ على خلقه"], ["العزيز", "الغالب الذي لا يُغلب"], ["الجبار", "العالي على خلقه وجابر كل كسير"], ["المتكبر", "المتعالي عن صفات الخلق"], ["الخالق", "المبدع للخلق"], ["البارئ", "المنشئ للخلق على غير مثال"], ["المصور", "الذي صور خلقه كيف شاء"], ["الغفار", "كثير المغفرة"], ["القهار", "القاهر لكل شيء"], ["الوهاب", "كثير العطاء"], ["الرزاق", "الذي يرزق كل مخلوق"], ["الفتاح", "الذي يفتح أبواب الرحمة والحكم"], ["العليم", "المحيط بكل شيء علمًا"], ["القابض", "الذي يقبض الرزق والأرواح"], ["الباسط", "الذي يبسط الرزق والرحمة"], ["الخافض", "الذي يخفض من يستحق الخفض"], ["الرافع", "الذي يرفع من يستحق الرفعة"], ["المعز", "الذي يعز من يشاء"], ["المذل", "الذي يذل من يشاء"], ["السميع", "الذي يسمع كل شيء"], ["البصير", "الذي يرى كل شيء"], ["الحكم", "الذي يحكم بالعدل"], ["العدل", "الذي لا يجور في حكمه"], ["اللطيف", "البر بعباده اللطيف بهم"], ["الخبير", "العالم ببواطن الأمور"], ["الحليم", "الذي لا يعاجل بالعقوبة"], ["العظيم", "ذو العظمة والجلال"], ["الغفور", "الذي يغفر الذنوب"], ["الشكور", "الذي يجزي بالقليل الكثير"], ["العلي", "العالي فوق خلقه"], ["الكبير", "ذو الكبرياء"], ["الحفيظ", "الذي يحفظ خلقه"], ["المقيت", "الذي يخلق الأقوات ويوصلها"], ["الحسيب", "الذي يحاسب خلقه ويكفيهم"], ["الجليل", "ذو الجلال والعظمة"], ["الكريم", "كثير الخير والجود"], ["الرقيب", "الذي يراقب كل شيء"], ["المجيب", "الذي يجيب الدعاء"], ["الواسع", "الذي وسع رحمته كل شيء"], ["الحكيم", "الذي يضع الأمور في مواضعها"], ["الودود", "المحب لعباده الصالحين"], ["المجيد", "ذو المجد والشرف"], ["الباعث", "الذي يبعث الخلق يوم القيامة"], ["الشهيد", "الذي لا يغيب عنه شيء"], ["الحق", "الثابت الذي لا يزول"], ["الوكيل", "الذي يتوكل عليه عباده"], ["القوي", "ذو القوة التامة"], ["المتين", "الشديد القوة"], ["الولي", "الناصر لعباده المؤمنين"], ["الحميد", "المحمود على كل حال"], ["المحصي", "الذي أحصى كل شيء عددًا"], ["المبدئ", "الذي بدأ الخلق"], ["المعيد", "الذي يعيد الخلق بعد الفناء"], ["المحيي", "الذي يحيي الموتى"], ["المميت", "الذي يميت الأحياء"], ["الحي", "الدائم الحياة"], ["القيوم", "القائم بنفسه المقيم لغيره"], ["الواجد", "الذي لا يعجزه شيء"], ["الماجد", "ذو المجد والكرم"], ["الواحد", "الفرد الذي لا شريك له"], ["الأحد", "المتفرد بالوحدانية"], ["الصمد", "الذي تُقصد إليه الحوائج"], ["القادر", "الذي يقدر على كل شيء"], ["المقتدر", "التام القدرة"], ["المقدم", "الذي يقدم من يشاء"], ["المؤخر", "الذي يؤخر من يشاء"], ["الأول", "الذي ليس قبله شيء"], ["الآخر", "الذي ليس بعده شيء"], ["الظاهر", "العالي على كل شيء"], ["الباطن", "العالم بالخفيات"], ["الوالي", "المالك المتصرف"], ["المتعالي", "العالي عن كل نقص"], ["البر", "كثير الإحسان"], ["التواب", "الذي يقبل توبة عباده"], ["المنتقم", "الذي ينتقم من الظالمين"], ["العفو", "الذي يعفو عن السيئات"], ["الرؤوف", "شديد الرحمة والرأفة"], ["مالك الملك", "الذي له الملك كله"], ["ذو الجلال والإكرام", "ذو العظمة والفضل"], ["المقسط", "الذي يحكم بالعدل"], ["الجامع", "الذي يجمع الخلق ليوم الحساب"], ["الغني", "الذي لا يحتاج إلى أحد"], ["المغني", "الذي يغني من يشاء"], ["المانع", "الذي يمنع ما يشاء"], ["الضار", "الذي يضر من يشاء ابتلاءً"], ["النافع", "الذي ينفع من يشاء"], ["النور", "الذي أنار السماوات والأرض"], ["الهادي", "الذي يهدي إلى الحق"], ["البديع", "الذي خلق الخلق على غير مثال"], ["الباقي", "الدائم الذي لا يفنى"], ["الوارث", "الذي يرث كل شيء"], ["الرشيد", "الذي يرشد عباده إلى الصواب"], ["الصبور", "الذي لا يعاجل بالعقوبة"]];
+let logs=JSON.parse(localStorage.getItem("f_logs")||"{}"),points=Number(localStorage.getItem("f_points")||0),tasbeehCount=Number(localStorage.getItem("f_tasbeeh")||0),coords=null,timings=null;
+const P={Fajr:"الفجر",Dhuhr:"الظهر",Asr:"العصر",Maghrib:"المغرب",Isha:"العشاء"};
+const key=()=>new Date().toISOString().slice(0,10);
+const save=()=>{localStorage.setItem("f_logs",JSON.stringify(logs));localStorage.setItem("f_points",points);localStorage.setItem("f_tasbeeh",tasbeehCount)};
+function go(id){document.querySelectorAll("section").forEach(s=>s.classList.toggle("active",s.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.tab));
+function hijri(){try{return new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){return new Date().toLocaleDateString("ar")}}
+async function loadLocation(){document.getElementById("city").textContent="جارٍ تحديد الموقع";if(!navigator.geolocation){document.getElementById("city").textContent="الموقع غير مدعوم";return}navigator.geolocation.getCurrentPosition(async p=>{coords={lat:p.coords.latitude,lng:p.coords.longitude};document.getElementById("city").textContent="موقعك الحالي";await loadTimes();qibla()},()=>document.getElementById("city").textContent="تعذر تحديد الموقع",{enableHighAccuracy:true,timeout:12000})}
+async function loadTimes(){if(!coords)return;const d=new Date(),date=String(d.getDate()).padStart(2,"0")+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+d.getFullYear();const method=localStorage.getItem("f_method")||4,school=localStorage.getItem("f_school")||0;try{const r=await fetch(`https://api.aladhan.com/v1/timings/${date}?latitude=${coords.lat}&longitude=${coords.lng}&method=${method}&school=${school}&latitudeAdjustmentMethod=3`);timings=(await r.json()).data.timings;renderPrayers()}catch(e){document.getElementById("prayers").innerHTML='<div class="card">تعذر تحميل المواقيت.</div>'}}
+function renderPrayers(){const g=document.getElementById("prayers");g.innerHTML="";const now=new Date();let next=null;for(const k of Object.keys(P)){const t=timings[k].slice(0,5),[h,m]=t.split(":").map(Number),dt=new Date();dt.setHours(h,m,0,0);if(dt>now&&!next)next={n:P[k],t,dt};const rec=(logs[key()]||{})[P[k]];g.innerHTML+=`<div class="prayer"><div><b>${P[k]}</b><small>${rec?rec.status:"لم تسجل"}</small></div><div style="text-align:left"><div class="time">${t}</div><button class="btn ghost small" onclick="logPrayer('${P[k]}')">تسجيل</button></div></div>`}document.getElementById("next").textContent=next?`${next.n} ${next.t}`:"—";if(next)startCountdown(next.dt);if(timings)document.getElementById("fastingTimes").textContent=`الإمساك ${timings.Fajr.slice(0,5)} — الإفطار ${timings.Maghrib.slice(0,5)}`}
+function startCountdown(target){clearInterval(window.cd);window.cd=setInterval(()=>{const diff=target-new Date();if(diff<=0){document.getElementById("countdown").textContent="حان الوقت";clearInterval(window.cd);return}const h=Math.floor(diff/3600000),m=Math.floor(diff%3600000/60000),s=Math.floor(diff%60000/1000);document.getElementById("countdown").textContent=`${h}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`},1000)}
+function logPrayer(n){const s=prompt("الحالة: في وقتها / جماعة / منفردًا / متأخرة","في وقتها");if(!s)return;const k=key();if(!logs[k])logs[k]={};const isNew=!logs[k][n];logs[k][n]={status:s};if(isNew)points+=10;save();renderPrayers();updateAll()}
+function updateAll(){document.getElementById("points").textContent=points+" نقطة";document.getElementById("daily").textContent=challenges[new Date().getDate()%challenges.length];let streak=0,d=new Date();for(let i=0;i<366;i++){const k=d.toISOString().slice(0,10);if(logs[k]){streak++;d.setDate(d.getDate()-1)}else break}document.getElementById("streak").textContent=streak+" يوم";document.getElementById("streakBar").style.width=Math.min(streak/30*100,100)+"%";let g="";for(let i=29;i>=0;i--){const dt=new Date();dt.setDate(dt.getDate()-i);const k=dt.toISOString().slice(0,10);g+=`<div class="${logs[k]?"on":""}">${30-i}</div>`}document.getElementById("days").innerHTML=g;const b=[["البداية",streak>=1],["أسبوع",streak>=7],["شهر",streak>=30],["مئة نقطة",points>=100]];document.getElementById("badges").innerHTML=b.map(x=>`<span class="pill" style="opacity:${x[1]?1:.4}">${x[0]}</span>`).join("");let total=0;const month=new Date().toISOString().slice(0,7);Object.keys(logs).forEach(k=>{if(k.startsWith(month))total+=Object.keys(logs[k]).length});document.getElementById("monthStats").textContent=`${total} صلاة مسجلة هذا الشهر`;document.getElementById("monthBar").style.width=Math.min(total/150*100,100)+"%" }
+function renderSurahs(f=""){const el=document.getElementById("surahs");el.innerHTML="";surahs.filter(s=>s[1].includes(f)).forEach(s=>{const d=document.createElement("div");d.className="surah";d.innerHTML=`<div class="row"><span class="num">${s[0]}</span><b>سورة ${s[1]}</b></div><small class="muted">${s[2]} آية</small>`;d.onclick=()=>openSurah(s[0],s[1]);el.appendChild(d)})}
+let currentSurah=1,currentAudio=null,adhanAudio=null;
+function quranCache(){try{return JSON.parse(localStorage.getItem("f_quran_cache")||"{}")}catch(e){return {}}}
+function saveQuranCache(x){localStorage.setItem("f_quran_cache",JSON.stringify(x))}
+async function getSurahData(n){
+  const cache=quranCache();
+  if(cache[n])return cache[n];
+  const r=await fetch(`https://api.alquran.cloud/v1/surah/${n}`);
+  const d=await r.json();
+  cache[n]=d;
+  saveQuranCache(cache);
+  return d;
+}
+async function openSurah(n,name){currentSurah=n;stopAudio();document.getElementById("surahs").style.display="none";document.getElementById("search").style.display="none";document.getElementById("reader").style.display="block";document.getElementById("title").textContent="سورة "+name;document.getElementById("verses").textContent="جارٍ التحميل...";try{const d=await getSurahData(n);document.getElementById("verses").innerHTML=d.data.ayahs.map(a=>`<div class="ayah">${a.text} <b>${a.numberInSurah}</b><div style="margin-top:6px"><button class="btn ghost small share-btn" data-text="${a.text.replace(/"/g,'&quot;')}" data-ref="سورة ${d.data.name} - آية ${a.numberInSurah}">مشاركة كصورة</button> <button class="btn ghost small" onclick="tafsir(${n},${a.numberInSurah})">التفسير</button></div></div>`).join("");document.querySelectorAll(".share-btn").forEach(b=>b.onclick=()=>shareImage(b.dataset.text,b.dataset.ref))}catch(e){document.getElementById("verses").textContent="تعذر التحميل."}}
+async function downloadQuran(){
+  const status=document.getElementById("offlineStatus");let done=0;
+  for(let i=1;i<=114;i++){
+    status.textContent=`جارٍ تحميل السور... ${i}/114`;
+    try{await getSurahData(i);done++;}catch(e){}
+  }
+  status.textContent=`تم تحميل ${done} سورة للاستخدام دون إنترنت.`;
+}
+async function tafsir(surah,ayah){
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${surah}:${ayah}/ar.muyassar`);
+    const d=await r.json();
+    alert(d.data.text);
+  }catch(e){alert("تعذر تحميل التفسير. تحقق من الإنترنت.")}
+}
+function closeReader(){document.getElementById("reader").style.display="none";document.getElementById("surahs").style.display="block";document.getElementById("search").style.display="block"}
+let qiblaBearing=0,compassHeading=0,compassOn=false;
+function qibla(){if(!coords)return;const kl=21.4225*Math.PI/180,kg=39.8262*Math.PI/180,p=coords.lat*Math.PI/180,l=coords.lng*Math.PI/180,y=Math.sin(kg-l),x=Math.cos(p)*Math.tan(kl)-Math.sin(p)*Math.cos(kg-l);qiblaBearing=(Math.atan2(y,x)*180/Math.PI+360)%360;const R=6371,dlat=(21.4225-coords.lat)*Math.PI/180,dlng=(39.8262-coords.lng)*Math.PI/180,a=Math.sin(dlat/2)**2+Math.cos(coords.lat*Math.PI/180)*Math.cos(21.4225*Math.PI/180)*Math.sin(dlng/2)**2,dist=2*R*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));const angle=compassOn?qiblaBearing-compassHeading:qiblaBearing;document.getElementById("arrow").style.transform=`rotate(${angle}deg)`;document.getElementById("qiblaText").textContent=`${Math.round(qiblaBearing)} درجة من الشمال — المسافة إلى الكعبة ${Math.round(dist)} كم`}
+function enableCompass(){if(!window.DeviceOrientationEvent){document.getElementById("compassStatus").textContent="البوصلة غير مدعومة في هذا الجهاز.";return}const start=()=>{compassOn=true;document.getElementById("compassStatus").textContent="البوصلة تعمل. وجّه أعلى الهاتف نحو الشمال.";window.addEventListener("deviceorientationabsolute",onOrient,true);window.addEventListener("deviceorientation",onOrient,true)};if(typeof DeviceOrientationEvent.requestPermission==="function"){DeviceOrientationEvent.requestPermission().then(s=>{if(s==="granted")start();else document.getElementById("compassStatus").textContent="لم يتم السماح بالوصول إلى البوصلة."})}else start()}
+function onOrient(e){if(e.alpha==null)return;compassHeading=e.webkitCompassHeading!=null?e.webkitCompassHeading:360-e.alpha;qibla()}
+function stopCompass(){compassOn=false;window.removeEventListener("deviceorientationabsolute",onOrient,true);window.removeEventListener("deviceorientation",onOrient,true);document.getElementById("compassStatus").textContent="تم إيقاف البوصلة.";qibla()}
+function savePrayerSettings(){localStorage.setItem("f_method",document.getElementById("methodSel").value);localStorage.setItem("f_school",document.getElementById("schoolSel").value);localStorage.setItem("f_format",document.getElementById("formatSel").value);document.getElementById("methodStatus").textContent="تم حفظ الإعدادات.";loadTimes()}
+async function searchCity(){const q=document.getElementById("cityQuery").value.trim();if(!q)return;document.getElementById("cityStatus").textContent="جارٍ البحث...";try{const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&q=${encodeURIComponent(q)}`);const d=await r.json();if(!d.length){document.getElementById("cityStatus").textContent="لم يتم العثور على المدينة.";return}coords={lat:Number(d[0].lat),lng:Number(d[0].lon)};document.getElementById("city").textContent=d[0].display_name.split(",")[0];document.getElementById("cityStatus").textContent="تم تحديد المدينة.";await loadTimes();qibla()}catch(e){document.getElementById("cityStatus").textContent="تعذر البحث. تحقق من الإنترنت."}}
+function tasbeeh(){tasbeehCount++;points++;save();document.getElementById("tasbeeh").textContent=tasbeehCount;updateAll()}
+function resetTasbeeh(){tasbeehCount=0;save();document.getElementById("tasbeeh").textContent=0}
+function zakat(){const m=Number(document.getElementById("money").value||0);document.getElementById("zakatResult").textContent=m>0?`الزكاة المستحقة: ${(m*0.025).toLocaleString("ar")} ريال/عملة`:"أدخل مبلغًا صحيحًا"}
+async function dailyAyah(){try{const r=await fetch("https://api.alquran.cloud/v1/ayah/2:255/ar.muyassar");const d=await r.json();document.getElementById("dailyAyah").textContent=d.data.text;document.getElementById("dailyAyahRef").textContent="سورة البقرة — آية الكرسي"}catch(e){document.getElementById("dailyAyah").textContent="اللهم اجعل القرآن ربيع قلوبنا."}}
+function dailyHadith(){const h=hadiths[new Date().getDate()%hadiths.length];document.getElementById("dailyHadith").textContent=h[0];document.getElementById("dailyHadithRef").textContent=h[1]}
+document.getElementById("pledge").onclick=()=>{const k="pledge_"+key();if(localStorage.getItem(k)){alert("جددت العهد اليوم.");return}localStorage.setItem(k,"1");points+=20;save();updateAll();alert("تم تجديد العهد.")};
+document.getElementById("adhan").onclick=playAdhan;
+const systemDark=window.matchMedia('(prefers-color-scheme: dark)');
+const themeSelect=document.getElementById('theme');
+const applyTheme=()=>{document.body.dataset.theme=(themeSelect.value==='dark'||(themeSelect.value==='auto'&&systemDark.matches))?'dark':'light';};
+const savedAppearance=localStorage.getItem('farooq_appearance');
+themeSelect.value=['auto','light','dark'].includes(savedAppearance)?savedAppearance:'auto';
+themeSelect.onchange=()=>{localStorage.setItem('farooq_appearance',themeSelect.value);applyTheme();};
+if(systemDark.addEventListener)systemDark.addEventListener('change',applyTheme);else if(systemDark.addListener)systemDark.addListener(applyTheme);
+applyTheme();
+
+const accents={green:["#0b5d4b","#123b33"],gold:["#8a6a1f","#4d3a0a"],blue:["#1f4e79","#102a43"],purple:["#5b2c6f","#2e1437"],brown:["#6b4f2a","#3d2b16"],teal:["#0f6b6b","#083b3b"],rose:["#8b2e4a","#4a1728"]};
+const accentSelect=document.getElementById("accent");
+function applyAccent(){const v=accents[localStorage.getItem("farooq_accent")||"green"]||accents.green;document.documentElement.style.setProperty("--g",v[0]);document.documentElement.style.setProperty("--d",v[1]);}
+accentSelect.value=localStorage.getItem("farooq_accent")||"green";
+accentSelect.onchange=()=>{localStorage.setItem("farooq_accent",accentSelect.value);applyAccent();};
+applyAccent();
+document.getElementById("loc").onclick=loadLocation;
+document.getElementById("search").oninput=e=>renderSurahs(e.target.value);
+
+document.getElementById("methodSel").value=localStorage.getItem("f_method")||"4";
+document.getElementById("schoolSel").value=localStorage.getItem("f_school")||"0";
+document.getElementById("formatSel").value=localStorage.getItem("f_format")||"24";
+document.getElementById("hijri").textContent=hijri();document.getElementById("tasbeeh").textContent=tasbeehCount;
+document.getElementById("adhkarList").innerHTML=adhkar.map(a=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${a[0]}</b><p class="muted">${a[1]}</p><button class="btn ghost small share-btn" data-text="${a[1]}" data-ref="${a[0]}">مشاركة كصورة</button></div>`).join("");
+document.querySelectorAll(".share-btn").forEach(b=>b.onclick=()=>shareImage(b.dataset.text,b.dataset.ref));
+document.getElementById("duasList").innerHTML=duas.map(a=>`<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>${a[0]}</b><p class="muted">${a[1]}</p><button class="btn ghost small share-btn" data-text="${a[1]}" data-ref="${a[0]}">مشاركة كصورة</button></div>`).join("");
+document.querySelectorAll(".share-btn").forEach(b=>b.onclick=()=>shareImage(b.dataset.text,b.dataset.ref));
+
+function renderNames(filter=""){
+  const q=(filter||"").trim();
+  const data=namesData.filter(x=>x[0].includes(q)||x[1].includes(q));
+  document.getElementById("names").innerHTML=data.map((x,i)=>`<span><b>${x[0]}</b><small>${x[1]}</small></span>`).join("");
+}
+
+document.getElementById("names").innerHTML="";renderNames();
+
+const deedList=["الصلوات الخمس في وقتها","قراءة ورد من القرآن","أذكار الصباح والمساء","الصلاة على النبي","صدقة أو عمل خير","استغفار مئة مرة"];
+function renderDeeds(){
+  const done=JSON.parse(localStorage.getItem("f_deeds_"+key())||"[]");
+  document.getElementById("deeds").innerHTML=deedList.map((d,i)=>`<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)"><span>${d}</span><button class="btn ${done.includes(i)?"gold":"ghost"} small" onclick="toggleDeed(${i})">${done.includes(i)?"تم":"تسجيل"}</button></div>`).join("");
+}
+function toggleDeed(i){
+  const k="f_deeds_"+key();
+  let done=JSON.parse(localStorage.getItem(k)||"[]");
+  if(done.includes(i))done=done.filter(x=>x!==i);else{done.push(i);points+=5}
+  localStorage.setItem(k,JSON.stringify(done));save();renderDeeds();updateAll();
+}
+const hijriFmt=new Intl.DateTimeFormat("en-u-ca-islamic-nu-latn",{day:"numeric",month:"numeric",year:"numeric"});
+function hijriParts(date){
+  const parts=hijriFmt.formatToParts(date);
+  const get=t=>Number(parts.find(x=>x.type===t).value);
+  return {day:get("day"),month:get("month"),year:get("year")};
+}
+function nextHijri(month,day){
+  for(let i=0;i<420;i++){
+    const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);
+    const h=hijriParts(d);
+    if(h.month===month&&h.day===day)return {date:d,days:i};
+  }
+  return null;
+}
+function updateEvents(){
+  const events=[
+    ["رمضان",9,1],["عيد الفطر",10,1],["يوم عرفة",12,9],["عيد الأضحى",12,10],["عاشوراء",1,10]
+  ];
+  document.getElementById("eventsGrid").innerHTML=events.map(e=>{
+    const x=nextHijri(e[1],e[2]);
+    if(!x)return "";
+    const when=x.days===0?"اليوم":`بعد ${x.days} يوم`;
+    return `<div class="prayer"><div><b>${e[0]}</b><small>${when}</small></div><div class="time">${x.date.toLocaleDateString("ar",{day:"numeric",month:"short"})}</div></div>`;
+  }).join("");
+  const ram=nextHijri(9,1);
+  if(ram){
+    document.getElementById("ramadanCountdown").textContent=ram.days===0?"رمضان مبارك":`${ram.days} يومًا متبقيًا`;
+    document.getElementById("ramadanLabel").textContent=ram.days===0?"الشهر الفضيل":"استعد";
+    document.getElementById("ramadanBar").style.width=ram.days===0?"100%":Math.max(0,100-ram.days/365*100)+"%";
+  }
+}
+function findMosque(){
+  if(!coords){alert("حدد موقعك أولًا.");return}
+  window.open(`https://www.google.com/maps/search/mosque/@${coords.lat},${coords.lng},15z`,"_blank");
+}
+
+
+function wrapCanvasText(ctx,text,maxWidth){
+  const words=text.split(" ");
+  const lines=[];
+  let line="";
+  for(const w of words){
+    const test=line?line+" "+w:w;
+    if(ctx.measureText(test).width>maxWidth&&line){lines.push(line);line=w}
+    else line=test;
+  }
+  if(line)lines.push(line);
+  return lines;
+}
+async function shareImage(text,ref){
+  const canvas=document.createElement("canvas");
+  canvas.width=1080;canvas.height=1080;
+  const ctx=canvas.getContext("2d");
+  const grad=ctx.createLinearGradient(0,0,1080,1080);
+  grad.addColorStop(0,"#0b5d4b");grad.addColorStop(.55,"#123b33");grad.addColorStop(1,"#0b5d4b");
+  ctx.fillStyle=grad;ctx.fillRect(0,0,1080,1080);
+  ctx.strokeStyle="rgba(216,189,120,.8)";ctx.lineWidth=3;
+  ctx.strokeRect(45,45,990,990);
+  ctx.strokeStyle="rgba(216,189,120,.35)";ctx.lineWidth=1;
+  ctx.strokeRect(65,65,950,950);
+  ctx.fillStyle="#d8bd78";ctx.font="bold 34px Tahoma";ctx.textAlign="center";ctx.direction="rtl";
+  ctx.fillText("مواقيت الفاروق",540,120);
+  ctx.fillStyle="#ffffff";ctx.font="46px Tahoma";
+  const lines=wrapCanvasText(ctx,text,820);
+  const startY=540-(lines.length-1)*38;
+  lines.forEach((line,i)=>ctx.fillText(line,540,startY+i*76));
+  ctx.fillStyle="#d8bd78";ctx.font="28px Tahoma";
+  ctx.fillText(ref||"",540,940);
+  ctx.fillStyle="rgba(255,255,255,.6)";ctx.font="22px Tahoma";
+  ctx.fillText("رفيق المسلم في يومه",540,990);
+  canvas.toBlob(async blob=>{
+    const file=new File([blob],"farooq-share.png",{type:"image/png"});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){
+      try{await navigator.share({files:[file],title:"مواقيت الفاروق",text:ref||""})}catch(e){}
+    }else{
+      const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="farooq-share.png";a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),3000);
+    }
+  },"image/png");
+}
+
+
+const hadithBooks=[["bukhari","صحيح البخاري","6638"],["muslim","صحيح مسلم","4930"],["tirmidzi","سنن الترمذي","3625"],["nasai","سنن النسائي","5758"],["abu-daud","سنن أبي داود","5274"],["ibnu-majah","سنن ابن ماجه","4343"]];
+let hadithState={id:"bukhari",name:"",start:1};
+function renderHadithBooks(){
+  document.getElementById("hadithBooks").innerHTML=hadithBooks.map(b=>`<div class="card" style="cursor:pointer;text-align:center" onclick="openHadithBook('${b[0]}','${b[1]}')"><b>${b[1]}</b><p class="muted">${b[2]} حديث</p></div>`).join("");
+}
+async function openHadithBook(id,name){
+  hadithState={id,name,start:1};
+  document.getElementById("hadithBooks").style.display="none";
+  document.getElementById("hadithReader").style.display="block";
+  document.getElementById("hadithTitle").textContent=name;
+  document.getElementById("hadithList").innerHTML="جارٍ تحميل الأحاديث...";
+  document.getElementById("moreHadith").style.display="block";
+  await loadHadithRange();
+}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("farooqDB",1);r.onupgradeneeded=e=>{const db=e.target.result;if(!db.objectStoreNames.contains("hadiths")){const s=db.createObjectStore("hadiths",{keyPath:"key"});s.createIndex("book","book")}};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function cacheHadiths(book,items){const db=await openDB();const tx=db.transaction("hadiths","readwrite"),s=tx.objectStore("hadiths");items.forEach(h=>s.put({key:book+":"+h.number,book,number:h.number,arab:h.arab}));return new Promise(r=>tx.oncomplete=r)}
+async function cachedHadiths(book,start,end){const db=await openDB();return new Promise(res=>{const tx=db.transaction("hadiths","readonly"),idx=tx.objectStore("hadiths").index("book"),r=idx.getAll(IDBKeyRange.only(book));r.onsuccess=()=>res((r.result||[]).filter(h=>h.number>=start&&h.number<=end).sort((a,b)=>a.number-b.number));r.onerror=()=>res([])})}
+async function loadHadithRange(){
+  const end=hadithState.start+39;
+  document.getElementById("moreHadith").textContent="جارٍ التحميل...";
+  try{
+    let items=await cachedHadiths(hadithState.id,hadithState.start,end);
+    if(!items.length){
+      const r=await fetch(`https://api.hadith.gading.dev/books/${hadithState.id}?range=${hadithState.start}-${end}`);
+      const d=await r.json();items=d.data.hadiths||[];if(items.length)await cacheHadiths(hadithState.id,items);
+    }
+    if(!items.length){document.getElementById("moreHadith").textContent="لا توجد أحاديث أخرى";return}
+    const html=items.map(h=>`<div class="card"><span class="pill">حديث ${h.number}</span><p style="margin-top:8px;line-height:2.1;font-size:1.02rem">${h.arab}</p><button class="btn ghost small share-btn" data-text="${h.arab.replace(/"/g,'&quot;')}" data-ref="${hadithState.name} - حديث ${h.number}">مشاركة كصورة</button></div>`).join("");
+    if(hadithState.start===1)document.getElementById("hadithList").innerHTML=html;else document.getElementById("hadithList").insertAdjacentHTML("beforeend",html);
+    hadithState.start=end+1;document.getElementById("moreHadith").textContent="تحميل المزيد";
+    document.querySelectorAll(".share-btn").forEach(b=>b.onclick=()=>shareImage(b.dataset.text,b.dataset.ref));
+  }catch(e){document.getElementById("hadithList").innerHTML='<div class="card">تعذر تحميل الأحاديث. حمّل الكتاب مسبقًا للعمل دون إنترنت.</div>';document.getElementById("moreHadith").textContent="إعادة المحاولة"}
+}
+async function downloadHadithBook(){
+  const st=document.getElementById("hadithOfflineStatus");
+  const book=hadithBooks.find(b=>b[0]===hadithState.id);
+  if(!book){st.textContent="تعذر تحديد الكتاب.";return}
+  const total=Number(book[2]);let done=0;
+  for(let s=1;s<=total;s+=100){
+    const e=Math.min(s+99,total);st.textContent=`جارٍ تحميل ${hadithState.name}: ${e}/${total}`;
+    try{const r=await fetch(`https://api.hadith.gading.dev/books/${hadithState.id}?range=${s}-${e}`);const d=await r.json();await cacheHadiths(hadithState.id,d.data.hadiths||[]);done+= (d.data.hadiths||[]).length}catch(err){}
+  }
+  st.textContent=`تم حفظ ${done} حديثًا من ${hadithState.name} للعمل دون إنترنت.`;
+}
+function closeHadith(){
+  document.getElementById("hadithReader").style.display="none";
+  document.getElementById("hadithBooks").style.display="grid";
+}
+
+
+const dhikrList=[
+ {title:"سبحان الله وبحمده",text:"سبحان الله وبحمده، سبحان الله العظيم.",target:33},
+ {title:"الحمد لله",text:"الحمد لله حمدًا كثيرًا طيبًا مباركًا فيه.",target:33},
+ {title:"لا إله إلا الله",text:"لا إله إلا الله وحده لا شريك له، له الملك وله الحمد.",target:100},
+ {title:"الله أكبر",text:"الله أكبر كبيرًا، والحمد لله كثيرًا.",target:33},
+ {title:"الاستغفار",text:"أستغفر الله الذي لا إله إلا هو الحي القيوم وأتوب إليه.",target:100},
+ {title:"الصلاة على النبي",text:"اللهم صل وسلم على نبينا محمد وعلى آله وصحبه أجمعين.",target:33},
+ {title:"سبحان الله",text:"سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر.",target:33}
+];
+function todayDhikr(){return dhikrList[new Date().getDate()%dhikrList.length]}
+function getDhikrState(){return JSON.parse(localStorage.getItem("f_dhikr_"+key())||'{"count":0}')}
+function saveDhikrState(s){localStorage.setItem("f_dhikr_"+key(),JSON.stringify(s))}
+function renderDhikr(){
+  const d=todayDhikr(),s=getDhikrState(),pct=Math.min(s.count/d.target*100,100);
+  document.getElementById("dhikrTitle").textContent=d.title;
+  document.getElementById("dhikrText").textContent=d.text;
+  document.getElementById("dhikrCount").textContent=`${s.count} / ${d.target}`;
+  document.getElementById("dhikrBar").style.width=pct+"%";
+  document.getElementById("dhikrHint").textContent=s.count>=d.target?"أتممت ورد الذكر اليومي، تقبل الله منك.":"أكمل وردك اليومي لتكسب نقاطًا إضافية.";
+}
+function dhikrIncrement(){
+  const d=todayDhikr(),s=getDhikrState();
+  if(s.count<d.target){s.count++;points+=2;save();saveDhikrState(s);renderDhikr();updateAll();}
+}
+function dhikrReset(){saveDhikrState({count:0});renderDhikr()}
+async function enableNotifications(){
+  if(!("Notification" in window)){document.getElementById("notifyStatus").textContent="الإشعارات غير مدعومة في هذا المتصفح.";return}
+  const p=await Notification.requestPermission();
+  document.getElementById("notifyStatus").textContent=p==="granted"?"تم تفعيل الإشعارات. سنذكرك يوميًا.":"لم يتم السماح بالإشعارات.";
+}
+function testNotification(){
+  if(!("Notification" in window)||Notification.permission!=="granted"){document.getElementById("notifyStatus").textContent="فعّل الإشعارات أولًا.";return}
+  new Notification("مواقيت الفاروق",{body:"هذا تذكير تجريبي بالذكر اليومي.",icon:"assets/icon/app_icon.png"});
+}
+function loadReminder(){
+  const t=localStorage.getItem("f_reminder_time")||"";
+  document.getElementById("reminderTime").value=t;
+  document.getElementById("notifyStatus").textContent=("Notification" in window&&Notification.permission==="granted")?"الإشعارات مفعلة.":"الإشعارات غير مفعلة.";
+}
+function checkReminder(){
+  const t=localStorage.getItem("f_reminder_time");
+  if(!t||!("Notification" in window)||Notification.permission!=="granted")return;
+  const now=new Date(),hm=String(now.getHours()).padStart(2,"0")+":"+String(now.getMinutes()).padStart(2,"0");
+  if(hm===t&&localStorage.getItem("f_reminder_sent")!==key()){
+    new Notification("رفيق الذكر اليومي",{body:`حان وقت وردك: ${todayDhikr().text}`,icon:"assets/icon/app_icon.png"});
+    localStorage.setItem("f_reminder_sent",key());
+    document.getElementById("notifyStatus").textContent="تم إرسال تذكير الذكر اليومي.";
+  }
+}
+document.getElementById("dhikrBtn").onclick=dhikrIncrement;
+document.getElementById("dhikrReset").onclick=dhikrReset;
+document.getElementById("enableNotify").onclick=enableNotifications;
+document.getElementById("testNotify").onclick=testNotification;
+document.getElementById("reminderTime").onchange=e=>{localStorage.setItem("f_reminder_time",e.target.value);document.getElementById("notifyStatus").textContent="تم حفظ وقت التذكير."};
+setInterval(checkReminder,30000);
+
+
+const QURAN_PAGES=604;
+let khatma=JSON.parse(localStorage.getItem("f_khatma")||"null");
+function saveKhatma(){if(khatma)localStorage.setItem("f_khatma",JSON.stringify(khatma));else localStorage.removeItem("f_khatma")}
+function khatmaTotal(){return khatma?Object.values(khatma.logs||{}).reduce((a,b)=>a+Number(b||0),0):0}
+function khatmaTodayPages(){return khatma?(Number((khatma.logs||{})[key()])||0):0}
+function renderKhatma(){
+  const setup=document.getElementById("khatmaSetup"),prog=document.getElementById("khatmaProgress");
+  if(!khatma){setup.style.display="block";prog.style.display="none";document.getElementById("khatmaPct").textContent="0%";document.getElementById("khatmaBar").style.width="0%";return}
+  setup.style.display="none";prog.style.display="block";
+  const total=khatmaTotal(),pct=Math.min(total/QURAN_PAGES*100,100),perDay=Math.ceil(QURAN_PAGES/khatma.plan);
+  const start=new Date(khatma.start),end=new Date(start);end.setDate(end.getDate()+khatma.plan);
+  const daysLeft=Math.max(0,Math.ceil((end-new Date())/86400000));
+  document.getElementById("khatmaPct").textContent=Math.round(pct)+"%";
+  document.getElementById("khatmaBar").style.width=pct+"%";
+  document.getElementById("khatmaInfo").textContent=`قرأت ${total} من ${QURAN_PAGES} صفحة. وردك اليومي ${perDay} صفحة. متبقٍ ${daysLeft} يومًا.`;
+  document.getElementById("khatmaToday").textContent=`ورد اليوم: ${khatmaTodayPages()} / ${perDay} صفحة`;
+  if(total>=QURAN_PAGES)document.getElementById("khatmaToday").textContent="أتممت الختمة، تقبل الله منك.";
+}
+function startKhatma(){
+  const plan=Number(document.getElementById("khatmaPlan").value)||30;
+  khatma={plan,start:new Date().toISOString(),logs:{}};
+  saveKhatma();renderKhatma();
+}
+function addKhatmaPages(){
+  if(!khatma)return;
+  const n=Number(document.getElementById("khatmaPages").value||0);
+  if(n<=0)return;
+  const total=khatmaTotal();
+  const add=Math.min(n,QURAN_PAGES-total);
+  khatma.logs[khatma.logs?key():"x"]=khatmaTodayPages()+add;
+  points+=add;
+  save();saveKhatma();document.getElementById("khatmaPages").value="";renderKhatma();updateAll();
+}
+function resetKhatma(){
+  if(!confirm("هل تريد إنهاء الختمة الحالية والبدء من جديد؟"))return;
+  khatma=null;saveKhatma();renderKhatma();
+}
+
+
+function audioStatus(msg){const el=document.getElementById("audioStatus");if(el)el.textContent=msg;const lib=document.getElementById("audioLibStatus");if(lib)lib.textContent=msg}
+function stopAudio(){
+  if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;currentAudio=null}
+  if(adhanAudio){adhanAudio.pause();adhanAudio.currentTime=0;adhanAudio=null}
+  audioStatus("تم إيقاف الصوت.");
+}
+function pauseAudio(){if(currentAudio){currentAudio.pause();audioStatus("تم الإيقاف المؤقت.")}}
+async function playSurah(){
+  stopAudio();
+  const reciter=document.getElementById("reciter").value;
+  const url=`https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${currentSurah}.mp3`;
+  let src=url;
+  try{const cache=await caches.open("farooq-audio");const hit=await cache.match(url);if(hit){const blob=await hit.blob();src=URL.createObjectURL(blob)}}catch(e){}
+  currentAudio=new Audio(src);
+  currentAudio.play().then(()=>audioStatus("جارٍ تشغيل التلاوة...")).catch(()=>audioStatus("تعذر تشغيل التلاوة. حمّلها أولًا أو تحقق من الإنترنت."));
+  currentAudio.onended=()=>audioStatus("انتهت التلاوة.");
+}
+async function downloadSurahAudio(){
+  const reciter=document.getElementById("reciter").value;
+  const url=`https://cdn.islamic.network/quran/audio-surah/128/${reciter}/${currentSurah}.mp3`;
+  audioStatus("جارٍ تحميل التلاوة...");
+  try{const cache=await caches.open("farooq-audio");await cache.add(new Request(url,{mode:"cors"}));audioStatus("تم حفظ التلاوة للعمل دون إنترنت.")}catch(e){audioStatus("تعذر حفظ التلاوة. قد يمنع الخادم التنزيل المباشر.")}
+}
+function playAdhan(){
+  stopAudio();
+  adhanAudio=new Audio("https://commons.wikimedia.org/wiki/Special:FilePath/Beautiful_adhan.ogg");
+  adhanAudio.play().then(()=>audioStatus("جارٍ تشغيل الأذان...")).catch(()=>audioStatus("تعذر تشغيل الأذان. تحقق من الإنترنت."));
+  adhanAudio.onended=()=>audioStatus("انتهى الأذان.");
+}
+
+
+const hijriMonths=["محرم","صفر","ربيع الأول","ربيع الآخر","جمادى الأولى","جمادى الآخرة","رجب","شعبان","رمضان","شوال","ذو القعدة","ذو الحجة"];
+const islamicEvents={
+ "1-1":"رأس السنة الهجرية","1-10":"يوم عاشوراء","3-12":"المولد النبوي الشريف","7-27":"الإسراء والمعراج","8-15":"ليلة النصف من شعبان","9-1":"أول رمضان","9-27":"ليلة القدر المرجحة","10-1":"عيد الفطر","12-9":"يوم عرفة","12-10":"عيد الأضحى"
+};
+let calMonth,calYear;
+function initHijriCalendar(){const h=hijriParts(new Date());calMonth=h.month;calYear=h.year;renderHijriCalendar()}
+function changeHijriMonth(delta){calMonth+=delta;if(calMonth>12){calMonth=1;calYear++}if(calMonth<1){calMonth=12;calYear--}renderHijriCalendar()}
+function renderHijriCalendar(){
+  document.getElementById("hijriMonthTitle").textContent=hijriMonths[calMonth-1]+" "+calYear;
+  const dates=[];
+  for(let i=-420;i<=420;i++){
+    const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+i);
+    const h=hijriParts(d);
+    if(h.month===calMonth&&h.year===calYear)dates.push(d);
+  }
+  dates.sort((a,b)=>a-b);
+  const grid=document.getElementById("hijriGrid");
+  grid.innerHTML="";
+  if(!dates.length){grid.innerHTML='<div style="grid-column:1/-1">تعذر عرض هذا الشهر.</div>';return}
+  const first=dates[0],startDay=first.getDay();
+  for(let i=0;i<startDay;i++){const e=document.createElement("div");e.className="";e.style.opacity="0";grid.appendChild(e)}
+  dates.forEach(d=>{
+    const h=hijriParts(d),today=new Date();
+    const isToday=d.toDateString()===today.toDateString();
+    const el=document.createElement("div");
+    if(isToday)el.className="on";
+    el.innerHTML=`<span style="font-size:.82rem;font-weight:700">${h.day}</span><small style="font-size:.55rem">${d.getDate()}</small>`;
+    grid.appendChild(el);
+  });
+  const ev=islamicEvents[`${calMonth}-1`]||"";
+  const list=[];
+  for(let day=1;day<=30;day++){const name=islamicEvents[`${calMonth}-${day}`];if(name)list.push(`<div class="row" style="justify-content:space-between;padding:7px 0;border-bottom:1px solid var(--line)"><span>${name}</span><span class="pill">${day} ${hijriMonths[calMonth-1]}</span></div>`)}
+  document.getElementById("hijriEvents").innerHTML=list.length?list.join(""):'<p class="muted">لا توجد مناسبات رئيسية مسجلة في هذا الشهر.</p>';
+}
+
+
+const quizBank=[
+ {q:"كم عدد أركان الإسلام؟",o:["ثلاثة","أربعة","خمسة"],a:2},
+ {q:"ما أول شهر في السنة الهجرية؟",o:["رمضان","محرم","شوال"],a:1},
+ {q:"كم عدد الصلوات المفروضة في اليوم؟",o:["ثلاث","خمس","سبع"],a:1},
+ {q:"في أي شهر وقعت غزوة بدر؟",o:["رمضان","شعبان","محرم"],a:0},
+ {q:"ما اسم أول سورة في القرآن؟",o:["البقرة","الفاتحة","الناس"],a:1}
+];
+let quizIndex=0,quizScore=0;
+function renderQuiz(){
+  const q=quizBank[quizIndex%quizBank.length];
+  document.getElementById("quiz").innerHTML=`<p style="margin:8px 0">${q.q}</p><div class="row">${q.o.map((o,i)=>`<button class="btn ghost small" onclick="answerQuiz(${i})">${o}</button>`).join("")}</div>`;
+  document.getElementById("quizResult").textContent=`السؤال ${quizIndex+1} من ${quizBank.length} — نقاطك: ${quizScore}`;
+}
+function answerQuiz(i){
+  const q=quizBank[quizIndex%quizBank.length];
+  if(i===q.a){quizScore+=10;points+=10;save();} 
+  quizIndex++;
+  if(quizIndex>=quizBank.length){document.getElementById("quizResult").textContent=`أتممت المسابقة! نتيجتك ${quizScore} نقطة.`;quizIndex=0;quizScore=0;setTimeout(renderQuiz,1800);}
+  else renderQuiz();
+}
+function convertDate(){
+  const v=document.getElementById("convDate").value;
+  if(!v){document.getElementById("convResult").textContent="اختر تاريخًا أولًا.";return}
+  const d=new Date(v+"T12:00:00");
+  try{
+    const h=new Intl.DateTimeFormat("ar-SA-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(d);
+    document.getElementById("convResult").textContent="التاريخ الهجري: "+h;
+  }catch(e){document.getElementById("convResult").textContent="تعذر التحويل."}
+}
+function calcAge(){
+  const v=document.getElementById("birthDate").value;
+  if(!v){document.getElementById("ageResult").textContent="اختر تاريخ الميلاد.";return}
+  const b=new Date(v),n=new Date();
+  let years=n.getFullYear()-b.getFullYear();
+  const m=n.getMonth()-b.getMonth();
+  if(m<0||(m===0&&n.getDate()<b.getDate()))years--;
+  const days=Math.floor((n-b)/86400000);
+  const hijriYears=(days/354.367).toFixed(1);
+  document.getElementById("ageResult").textContent=`عمرك ${years} سنة ميلادية، أي نحو ${hijriYears} سنة هجرية.`;
+}
+const ruqyahList=[
+"بسم الله الرحمن الرحيم. الحمد لله رب العالمين. الرحمن الرحيم. مالك يوم الدين.",
+"اللهم رب الناس، أذهب البأس، اشف أنت الشافي، لا شافي إلا أنت.",
+"أعوذ بكلمات الله التامات من شر ما خلق.",
+"بسم الله أرقيك من كل شيء يؤذيك، ومن شر كل نفس أو عين حاسد، الله يشفيك."
+];
+const prophetDuas=[
+["آدم","ربنا ظلمنا أنفسنا وإن لم تغفر لنا وترحمنا لنكونن من الخاسرين."],
+["نوح","رب اغفر لي ولوالدي ولمن دخل بيتي مؤمنًا."],
+["إبراهيم","ربنا تقبل منا إنك أنت السميع العليم."],
+["موسى","رب اشرح لي صدري ويسر لي أمري."],
+["عيسى","اللهم ربنا أنزل علينا مائدة من السماء."],
+["محمد","اللهم آتنا في الدنيا حسنة وفي الآخرة حسنة وقنا عذاب النار."]
+];
+const nawawiList=[
+["إنما الأعمال بالنيات.","متفق عليه"],
+["المسلم من سلم المسلمون من لسانه ويده.","متفق عليه"],
+["من كان يؤمن بالله واليوم الآخر فليقل خيرًا أو ليصمت.","متفق عليه"],
+["الطهور شطر الإيمان.","رواه مسلم"],
+["الدين النصيحة.","رواه مسلم"],
+["من سلك طريقًا يلتمس فيه علمًا سهل الله له طريقًا إلى الجنة.","رواه مسلم"]
+];
+const benefitsList=[
+"أفضل الأعمال بعد الفرائض بر الوالدين.",
+"الصلاة على النبي تفرج الهم وتزيد البركة.",
+"قراءة آية الكرسي بعد كل صلاة سبب للحفظ.",
+"الاستغفار يفتح أبواب الرزق ويوسع الصدر.",
+"صلة الرحم تطيل العمر وتزيد البركة.",
+"صدقة السر تطفئ غضب الرب."
+];
+function renderMore(){
+  document.getElementById("ruqyah").innerHTML=ruqyahList.map(x=>`<p style="padding:7px 0;border-bottom:1px solid var(--line)">${x}</p>`).join("");
+  document.getElementById("prophetDuas").innerHTML=prophetDuas.map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><b>${x[0]}</b><p class="muted">${x[1]}</p></div>`).join("");
+  document.getElementById("nawawi").innerHTML=nawawiList.map(x=>`<div style="padding:7px 0;border-bottom:1px solid var(--line)"><p>${x[0]}</p><small class="muted">${x[1]}</small></div>`).join("");
+  document.getElementById("benefits").innerHTML=benefitsList.map(x=>`<p style="padding:6px 0;border-bottom:1px solid var(--line)">${x}</p>`).join("");
+  renderQuiz();
+}
+
+
+function zakatFull(){
+  const n=id=>Number(document.getElementById(id).value||0);
+  const total=n("zCash")+n("zGold")+n("zSilver")+n("zBusiness")-n("zDebts");
+  document.getElementById("zakatResult").textContent=total>0?`الزكاة المستحقة: ${(total*0.025).toLocaleString("ar")} — الوعاء الزكوي: ${total.toLocaleString("ar")}`:"أدخل مبالغ صحيحة.";
+}
+function exportBackup(){
+  const data={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);data[k]=localStorage.getItem(k)}
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="farooq-backup.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  document.getElementById("backupStatus").textContent="تم تصدير نسخة احتياطية.";
+}
+function importBackup(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{try{const data=JSON.parse(r.result);Object.keys(data).forEach(k=>localStorage.setItem(k,data[k]));document.getElementById("backupStatus").textContent="تم الاستيراد. سيتم تحديث الصفحة.";setTimeout(()=>location.reload(),1000)}catch(err){document.getElementById("backupStatus").textContent="ملف غير صالح."}};
+  r.readAsText(f);
+}
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+renderSurahs();renderHadithBooks();renderKhatma();updateAll();dailyHadith();dailyAyah();renderDeeds();renderDhikr();loadReminder();updateEvents();initHijriCalendar();renderMore();loadLocation();
+</script>
+</body>
+</html>
